@@ -9,7 +9,7 @@
 config_version=5
 
 [application]
-run/main_scene="res://main.tscn"
+run/main_scene="res://scenes/LoginScreen.tscn"
 
 config/name="Vakantie-Slingshot"
 config/features=PackedStringArray("4.7", "GL Compatibility")
