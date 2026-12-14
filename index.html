@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Vakantie-Slingshot</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10251e; color: #f4f1de; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 560px); padding: 40px; text-align: center; background: #1b4332; border-radius: 18px; box-shadow: 0 16px 48px #07150f88; }
+    h1 { margin-top: 0; }
+    p { color: #d8e2dc; line-height: 1.55; }
+    button { border: 0; border-radius: 10px; padding: 14px 24px; color: #10251e; background: #f4f1de; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: white; }
+    #game { display: none; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #10251e; }
+    #error { color: #ffb4a2; }
+  </style>
+</head>
+<body>
+  <main id="welcome">
+    <h1>Vakantie-Slingshot</h1>
+    <p>Druk op start. De game controleert daarna je opgeslagen Supabase-sessie. Ben je al ingelogd, dan ga je door naar de game; anders verschijnt het inlogscherm.</p>
+    <button id="start" type="button">Start spel</button>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <iframe id="game" title="Vakantie-Slingshot"></iframe>
+  <script>
+    const startButton = document.getElementById('start');
+    startButton.addEventListener('click', async () => {
+      const error = document.getElementById('error');
+      try {
+        const response = await fetch('build/web/New%20Game%20Project.html', { method: 'HEAD' });
+        if (!response.ok) throw new Error('missing-export');
+        const frame = document.getElementById('game');
+        frame.src = 'build/web/New%20Game%20Project.html';
+        frame.style.display = 'block';
+        document.getElementById('welcome').style.display = 'none';
+      } catch (_) {
+        error.hidden = false;
+        error.textContent = 'De Godot-Webexport ontbreekt. Exporteer vanuit Godot naar build/web/New Game Project.html.';
+      }
+    });
+  </script>
+</body>
+</html>
