@@ -29,3 +29,11 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 
 rendering_device/driver.windows="d3d12"
+
+[autoload]
+GameState="*res://scripts/autoload/GameState.gd"
+SupabaseClient="*res://scripts/autoload/SupabaseClient.gd"
+
+[supabase]
+url="https://fettbnqknkzttmyazeol.supabase.co"
+publishable_key="sb_publishable_ch1vhzwbKXvIIgRfUAxMIA_42gS-VRB"
