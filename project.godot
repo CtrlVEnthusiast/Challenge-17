@@ -9,31 +9,17 @@
 config_version=5
 
 [application]
-run/main_scene="res://scenes/LoginScreen.tscn"
 
-config/name="Vakantie-Slingshot"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/name="Vakantie_slingshot"
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
-
-[display]
-
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
 
 rendering_device/driver.windows="d3d12"
-
-[autoload]
-GameState="*res://scripts/autoload/GameState.gd"
-SupabaseClient="*res://scripts/autoload/SupabaseClient.gd"
-
-[supabase]
-url="https://fettbnqknkzttmyazeol.supabase.co"
-publishable_key="sb_publishable_ch1vhzwbKXvIIgRfUAxMIA_42gS-VRB"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

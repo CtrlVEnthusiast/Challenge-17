@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://qmfmky0u7sjw"]
+
+[ext_resource type="Script" uid="uid://da6t53br537j2" path="res://slingshotlevel.gd" id="1_008tl"]
+[ext_resource type="Texture2D" uid="uid://cd7ihxc0s3swo" path="res://icon.svg" id="1_eq22t"]
+[ext_resource type="Script" uid="uid://dyj05uqtqh5uy" path="res://slingshot.gd" id="2_8j6hg"]
+[ext_resource type="Script" uid="uid://dl2g3ihyq5co7" path="res://gift_1.gd" id="3_ont7i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gb6y2"]
+size = Vector2(1152, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8j6hg"]
+radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8j6hg"]
+size = Vector2(60, 60)
+
+[node name="Slingshotlevel" type="Node2D" unique_id=1759452496]
+script = ExtResource("1_008tl")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1370776511]
+position = Vector2(576, 620)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1885737282]
+shape = SubResource("RectangleShape2D_gb6y2")
+
+[node name="Groundvisual" type="ColorRect" parent="Ground" unique_id=140804397]
+custom_minimum_size = Vector2(1152, 40)
+offset_left = -576.0
+offset_top = -20.0
+offset_right = 576.0
+offset_bottom = 20.0
+color = Color(0, 0.44725078, 0.18816784, 1)
+
+[node name="Projectile" type="RigidBody2D" parent="." unique_id=2057528588]
+position = Vector2(200, 450)
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile" unique_id=281278717]
+shape = SubResource("CircleShape2D_8j6hg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Projectile" unique_id=1251905015]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_eq22t")
+
+[node name="Slingshot" type="Node2D" parent="." unique_id=119112443 node_paths=PackedStringArray("projectile")]
+position = Vector2(200, 450)
+script = ExtResource("2_8j6hg")
+projectile = NodePath("../Projectile")
+
+[node name="AimLine" type="Line2D" parent="Slingshot" unique_id=727369909]
+width = 5.0
+
+[node name="Gifts" type="Node2D" parent="." unique_id=672268610]
+
+[node name="Gift1" type="RigidBody2D" parent="Gifts" unique_id=1282157692]
+position = Vector2(850, 570)
+mass = 0.1
+script = ExtResource("3_ont7i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gifts/Gift1" unique_id=817987218]
+shape = SubResource("RectangleShape2D_8j6hg")
+
+[node name="Polygon2D" type="Polygon2D" parent="Gifts/Gift1" unique_id=628215731]
+color = Color(0.87923235, 0.061427966, 0.26136234, 1)
+polygon = PackedVector2Array(-30, -30, 30, -30, 30, 30, -30, 30)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1862663929]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1082194075]
+offset_left = 900.0
+offset_top = 20.0
+offset_right = 1021.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
