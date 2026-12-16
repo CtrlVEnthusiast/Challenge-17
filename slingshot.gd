@@ -9,13 +9,13 @@ extends Node2D
 
 var dragging: bool = false
 var launched: bool = false
+var resetting: bool = false
 var start_position: Vector2
 
 
 func _ready() -> void:
 	start_position = global_position
-
-	aim_line.visible = false
+	aim_line.hide()
 
 	if projectile == null:
 		push_error("Projectile is niet gekoppeld!")
@@ -29,12 +29,11 @@ func _input(event: InputEvent) -> void:
 	if not is_instance_valid(projectile):
 		return
 
-	if launched:
+	if launched or resetting:
 		return
 
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-
 			if event.pressed:
 				var distance = get_global_mouse_position().distance_to(
 					projectile.global_position
@@ -45,7 +44,7 @@ func _input(event: InputEvent) -> void:
 
 			elif dragging:
 				dragging = false
-				aim_line.visible = false
+				aim_line.hide()
 				launch_projectile()
 
 
@@ -58,7 +57,6 @@ func _physics_process(_delta: float) -> void:
 
 	var mouse_pos = get_global_mouse_position()
 	var drag_vector = mouse_pos - start_position
-
 	drag_vector = drag_vector.limit_length(max_drag)
 
 	projectile.global_position = start_position + drag_vector
@@ -91,7 +89,7 @@ func update_aim_line() -> void:
 			aim_line.to_local(projectile.global_position + point)
 		)
 
-	aim_line.visible = true
+	aim_line.show()
 
 
 func launch_projectile() -> void:
@@ -118,25 +116,40 @@ func reset_projectile() -> void:
 		push_error("Projectile bestaat niet meer!")
 		return
 
+	resetting = true
 	dragging = false
 	launched = true
 
-	aim_line.visible = false
+	aim_line.hide()
 	aim_line.clear_points()
 
-	# Projectiel volledig stilzetten
+	# Stop alle beweging
 	projectile.freeze = true
 	projectile.linear_velocity = Vector2.ZERO
 	projectile.angular_velocity = 0.0
 
-	# Projectiel terugplaatsen
+	# Zet het projectiel terug
 	projectile.global_position = start_position
 	projectile.global_rotation = 0.0
 
-	# Projectiel zichtbaar houden
-	projectile.show()
+	# Herstel zichtbaarheid
+	projectile.visible = true
 
-	# Opnieuw kunnen schieten
+	# Wacht tot Godot de physics heeft bijgewerkt
+	await get_tree().physics_frame
+
+	if not is_instance_valid(projectile):
+		return
+
+	# Controleer de positie opnieuw
+	projectile.global_position = start_position
+	projectile.linear_velocity = Vector2.ZERO
+	projectile.angular_velocity = 0.0
+
+	# Houd het projectiel bevroren
+	projectile.freeze = true
+
+	resetting = false
 	launched = false
 
-	print("Projectiel gereset naar: ", projectile.global_position)
+	print("Projectiel succesvol gereset!")

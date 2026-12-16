@@ -34,6 +34,7 @@ color = Color(0, 0.44725078, 0.18816784, 1)
 [node name="Projectile" type="RigidBody2D" parent="." unique_id=2057528588]
 position = Vector2(200, 450)
 freeze = true
+continuous_cd = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Projectile" unique_id=281278717]
 shape = SubResource("CircleShape2D_8j6hg")

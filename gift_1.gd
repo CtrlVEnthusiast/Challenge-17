@@ -79,20 +79,20 @@ func break_gift() -> void:
 
 
 func respawn_gift() -> void:
-	# Cadeautje terugzetten
+
 	global_position = start_position
 	global_rotation = start_rotation
 
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
 
-	# Afbeelding herstellen
+
 	gift_visual.rotation = 0.0
 	gift_visual.scale = Vector2.ONE
 	gift_visual.modulate.a = 1.0
 	gift_visual.show()
 
-	# Botsingen herstellen
+
 	collision_layer = 1
 	collision_mask = 1
 
